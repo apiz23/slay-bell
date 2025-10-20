@@ -1,103 +1,190 @@
-import Image from "next/image";
+// app/page.tsx
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import Link from "next/link";
+import { useState, useEffect } from "react";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+export default function HomePage() {
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    const features = [
+        {
+            icon: "🔥",
+            title: "Savage Roasts",
+            description: "Get brutally honest reminders that actually work",
+        },
+        {
+            icon: "⏰",
+            title: "Smart Alerts",
+            description: "Customizable alerts with personality",
+        },
+        {
+            icon: "💅",
+            title: "Slay Mode",
+            description: "Aesthetic that matches your energy",
+        },
+        {
+            icon: "🎯",
+            title: "Focus Mode",
+            description: "Escape mechanisms to keep you accountable",
+        },
+    ];
+
+    if (!mounted) return null;
+
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-[oklch(0.9755_0.0045_258.3245)] via-[oklch(0.9341_0.0132_251.5628)] to-[oklch(0.8567_0.1164_81.0092)]">
+            {/* Animated Background */}
+            <div className="absolute inset-0 overflow-hidden">
+                <div className="absolute -top-40 -right-40 w-80 h-80 bg-[oklch(0.4815_0.1178_263.3758)]/20 rounded-full blur-3xl animate-pulse"></div>
+                <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[oklch(0.6896_0.0714_234.0387)]/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            </div>
+
+            {/* Navigation */}
+            <nav className="relative z-10 px-6 py-4">
+                <div className="max-w-7xl mx-auto flex justify-between items-center">
+                    <div className="flex items-center space-x-2">
+                        <div className="text-2xl">🔔</div>
+                        <span className="text-xl font-bold bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] bg-clip-text text-transparent">
+                            SlayBell
+                        </span>
+                    </div>
+                    <Link
+                        href="/tasks"
+                        className="px-6 py-2 rounded-full bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] text-white font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                    >
+                        Get Started
+                    </Link>
+                </div>
+            </nav>
+
+            {/* Hero Section */}
+            <div className="relative z-10 px-6 pt-20 pb-32">
+                <div className="max-w-7xl mx-auto text-center">
+                    <div className="inline-flex items-center space-x-2 mb-6 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20">
+                        <span className="text-sm">
+                            💅 Your productivity needs this energy
+                        </span>
+                    </div>
+
+                    <h1 className="text-6xl md:text-8xl font-black mb-6 leading-tight">
+                        <span className="bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] via-[oklch(0.6896_0.0714_234.0387)] to-[oklch(0.8567_0.1164_81.0092)] bg-clip-text text-transparent">
+                            GET ROASTED
+                        </span>
+                        <br />
+                        <span className="text-[oklch(0.2558_0.0433_268.0662)]">
+                            INTO PRODUCTIVITY
+                        </span>
+                    </h1>
+
+                    <p className="text-xl md:text-2xl text-[oklch(0.2558_0.0433_268.0662)]/80 mb-12 max-w-3xl mx-auto leading-relaxed">
+                        Tired of boring productivity apps? SlayBell serves
+                        savage roasts and hilarious consequences to keep you
+                        accountable. Your tasks won&apos;t know what hit them.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
+                        <Link
+                            href="/tasks"
+                            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] text-white font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 shadow-lg"
+                        >
+                            🎯 Start Slaying Tasks
+                        </Link>
+                        <button className="px-8 py-4 rounded-2xl border-2 border-[oklch(0.4815_0.1178_263.3758)] text-[oklch(0.4815_0.1178_263.3758)] font-bold text-lg hover:bg-[oklch(0.4815_0.1178_263.3758)] hover:text-white transition-all duration-300">
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    {/* Stats */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                        <div className="text-center">
+                            <div className="text-3xl font-bold text-[oklch(0.4815_0.1178_263.3758)]">
+                                99%
+                            </div>
+                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                                More Savage
+                            </div>
+                        </div>
+                        <div className="text-center">
+                            <div className="text-3xl font-bold text-[oklch(0.6896_0.0714_234.0387)]">
+                                420%
+                            </div>
+                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                                Extra Slay
+                            </div>
+                        </div>
+                        <div className="text-center">
+                            <div className="text-3xl font-bold text-[oklch(0.8567_0.1164_81.0092)]">
+                                69
+                            </div>
+                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                                Roast Types
+                            </div>
+                        </div>
+                        <div className="text-center">
+                            <div className="text-3xl font-bold text-[oklch(0.5280_0.1200_357.1130)]">
+                                24/7
+                            </div>
+                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                                Judgment
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Features Section */}
+            <div className="relative z-10 px-6 pb-32">
+                <div className="max-w-7xl mx-auto">
+                    <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-[oklch(0.2558_0.0433_268.0662)]">
+                        Why SlayBell Hits Different
+                    </h2>
+
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        {features.map((feature, index) => (
+                            <div
+                                key={index}
+                                className="group p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 cursor-pointer"
+                            >
+                                <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                                    {feature.icon}
+                                </div>
+                                <h3 className="text-xl font-bold mb-2 text-[oklch(0.2558_0.0433_268.0662)]">
+                                    {feature.title}
+                                </h3>
+                                <p className="text-[oklch(0.2558_0.0433_268.0662)]/70">
+                                    {feature.description}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            {/* CTA Section */}
+            <div className="relative z-10 px-6 pb-20">
+                <div className="max-w-4xl mx-auto text-center">
+                    <div className="bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] rounded-3xl p-12 shadow-2xl">
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                            Ready to Get Roasted?
+                        </h2>
+                        <p className="text-white/80 mb-8 text-lg">
+                            Join thousands of queens slaying their task list
+                            with attitude
+                        </p>
+                        <Link
+                            href="/tasks"
+                            className="inline-block px-8 py-4 bg-white text-[oklch(0.4815_0.1178_263.3758)] font-bold rounded-xl hover:scale-105 transform transition-all duration-300 shadow-lg"
+                        >
+                            💅 Start Slaying Now
+                        </Link>
+                    </div>
+                </div>
+            </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+    );
 }
