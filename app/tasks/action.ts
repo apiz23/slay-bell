@@ -13,12 +13,10 @@ const roasts = [
 ];
 
 const youtubeLinks = [
-    "https://www.youtube.com/watch?v=SjHUb7NSrNk&list=PL9ggK-LbKST8rP9JaHSA4ojZ08OzA9NlZ",
+    "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ",
     "https://www.youtube.com/embed/3JZ_D3ELwOQ?autoplay=1&loop=1&playlist=3JZ_D3ELwOQ",
-    "https://www.youtube.com/watch?v=YwlUQhy0iI4?autoplay=1&loop=1&playlist=3JZ_D3ELwOQ",
     "https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1&loop=1&playlist=jNQXAC9IVRw",
 ];
-
 interface AddTaskParams {
     text: string;
     dueDate?: Date;
