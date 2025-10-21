@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import {
     Dialog,
     DialogContent,
@@ -23,13 +22,15 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { addTask, removeTask, triggerRoast } from "./action";
-
-type Task = {
-    id: number;
-    text: string;
-    dueTime: string;
-    done: boolean;
-};
+import { Task } from "@/lib/type";
+import {
+    Select,
+    SelectItem,
+    SelectContent,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import Navbar from "@/components/navbar";
 
 export default function TasksPage() {
     const [tasks, setTasks] = useState<Task[]>([]);
@@ -37,12 +38,31 @@ export default function TasksPage() {
     const [dueDate, setDueDate] = useState<Date>();
     const [dueTime, setDueTime] = useState("12:00");
     const [dateOpen, setDateOpen] = useState(false);
+    const [category, setCategory] = useState("");
 
     const [showDialog, setShowDialog] = useState(false);
     const [currentTaskId, setCurrentTaskId] = useState<number | null>(null);
     const [a, setA] = useState(0);
     const [b, setB] = useState(0);
     const [answer, setAnswer] = useState("");
+
+    const [now, setNow] = useState(Date.now());
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setNow(Date.now());
+        }, 1000);
+        return () => clearInterval(interval);
+    }, []);
+
+    const getTimeRemaining = (due: string) => {
+        const diff = new Date(due).getTime() - now;
+        if (diff <= 0) return "Expired 💀";
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        return `${hours}h ${minutes}m ${seconds}s`;
+    };
 
     const handleTriggerRoast = useCallback(
         (taskId: number) => {
@@ -92,11 +112,13 @@ export default function TasksPage() {
             text,
             dueDate,
             dueTime,
+            category,
             tasks,
             setTasks,
             handleTriggerRoast,
         });
         setText("");
+        setCategory("");
         setDueDate(undefined);
         setDueTime("12:00");
     };
@@ -110,7 +132,6 @@ export default function TasksPage() {
             setShowDialog(false);
             setAnswer("");
 
-            // 🧩 Fix: typed iframe reference
             const iframe = (
                 window as unknown as { _iframeRef?: HTMLIFrameElement }
             )._iframeRef;
@@ -171,88 +192,119 @@ export default function TasksPage() {
     const totalTasks = tasks.length;
     const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
 
+    const categories = [
+        { value: "Work", label: "💼 Work" },
+        { value: "Study", label: "📚 Study" },
+        { value: "Personal", label: "💅 Personal" },
+        { value: "Fitness", label: "🏋️‍♀️ Fitness" },
+        { value: "Health", label: "❤️ Health" },
+        { value: "Social", label: "👥 Social" },
+        { value: "Creative", label: "🎨 Creative" },
+        { value: "Chores", label: "🧹 Chores" },
+    ];
+
     return (
-        <div className="min-h-screen p-4 font-sans bg-gradient-to-br from-[oklch(0.9755_0.0045_258.3245)] to-[oklch(0.9341_0.0132_251.5628)] text-[oklch(0.2558_0.0433_268.0662)]">
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute -top-20 -right-20 w-40 h-40 bg-[oklch(0.4815_0.1178_263.3758)]/20 rounded-full blur-2xl animate-pulse"></div>
-                <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[oklch(0.6896_0.0714_234.0387)]/20 rounded-full blur-2xl animate-pulse delay-1000"></div>
-            </div>
-
-            <div className="max-w-4xl mx-auto relative z-10">
-                {/* Navigation */}
-                <nav className="flex justify-between items-center mb-8">
-                    <Link
-                        href="/"
-                        className="flex items-center space-x-2 group hover:scale-105 transition-transform duration-200"
-                    >
-                        <div className="text-2xl">←</div>
-                        <span className="font-semibold text-[oklch(0.4815_0.1178_263.3758)]">
-                            Back Home
-                        </span>
-                    </Link>
-                    <div className="text-right bg-white/50 backdrop-blur-sm rounded-lg px-4 py-2 border border-[oklch(0.7791_0.0156_251.1926)]">
-                        <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
-                            Slay Progress
-                        </div>
-                        <div className="font-bold text-[oklch(0.4815_0.1178_263.3758)]">
-                            {completedTasks}/{totalTasks}
-                        </div>
-                    </div>
-                </nav>
-
-                {/* Header */}
-                <div className="text-center mb-8">
-                    <h1 className="text-5xl font-black mb-4 bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] bg-clip-text text-transparent">
-                        🔔 SLAYBELL 🔔
-                    </h1>
-                    <p className="text-lg italic opacity-90 mb-2">
-                        Get roasted into productivity 💅
-                    </p>
-                    {totalTasks > 0 && (
-                        <div className="max-w-md mx-auto mt-6">
-                            <div className="flex justify-between text-sm mb-1">
-                                <span className="text-[oklch(0.2558_0.0433_268.0662)]/70">
-                                    Progress
-                                </span>
-                                <span className="font-semibold text-[oklch(0.4815_0.1178_263.3758)]">
-                                    {Math.round(progress)}%
-                                </span>
-                            </div>
-                            <div className="h-3 rounded-full overflow-hidden bg-[oklch(0.9202_0.0080_106.5563)] border border-[oklch(0.7791_0.0156_251.1926)]">
-                                <div
-                                    className="h-full bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] transition-all duration-1000 ease-out"
-                                    style={{ width: `${progress}%` }}
-                                ></div>
-                            </div>
-                        </div>
-                    )}
+        <div className="min-h-screen bg-background text-foreground">
+            <div className="pt-32 pb-8">
+                <div className="fixed inset-0 overflow-hidden -z-10">
+                    <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary/5 rounded-full blur-2xl animate-pulse"></div>
+                    <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-chart-2/5 rounded-full blur-2xl animate-pulse delay-1000"></div>
                 </div>
 
-                {/* Add Task Form */}
-                <div className="rounded-2xl p-6 mb-8 border bg-white/80 backdrop-blur-sm border-[oklch(0.7791_0.0156_251.1926)] shadow-xl">
-                    <div className="flex flex-col lg:flex-row gap-4 mb-4">
-                        <div className="flex-1">
-                            <Label
-                                htmlFor="task-text"
-                                className="px-1 mb-2 block"
-                            >
-                                Task Description
-                            </Label>
-                            <Input
-                                id="task-text"
-                                type="text"
-                                placeholder="What needs to be slayed? 💅"
-                                className="py-6 text-lg border-2 border-[oklch(0.7791_0.0156_251.1926)] focus:border-[oklch(0.4815_0.1178_263.3758)] focus:ring-2 focus:ring-[oklch(0.4815_0.1178_263.3758)]/20"
-                                value={text}
-                                onChange={(e) => setText(e.target.value)}
-                                onKeyPress={handleKeyPress}
-                            />
+                <div className="max-w-4xl mx-auto px-6 relative z-10">
+                    {/* Header */}
+                    <div className="text-center mb-12">
+                        <h1 className="text-4xl md:text-5xl font-black mb-4 bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">
+                            🔔 SLAYBELL
+                        </h1>
+                        <p className="text-lg text-muted-foreground mb-6">
+                            Get roasted into productivity 💅
+                        </p>
+
+                        {/* Progress Section */}
+                        {totalTasks > 0 && (
+                            <div className="max-w-md mx-auto">
+                                <div className="flex justify-between items-center text-sm mb-3">
+                                    <span className="text-muted-foreground">
+                                        Progress
+                                    </span>
+                                    <span className="font-semibold text-primary">
+                                        {completedTasks}/{totalTasks} (
+                                        {Math.round(progress)}%)
+                                    </span>
+                                </div>
+                                <div className="h-2 rounded-full overflow-hidden bg-muted">
+                                    <div
+                                        className="h-full bg-gradient-to-r from-primary to-chart-2 transition-all duration-1000 ease-out"
+                                        style={{ width: `${progress}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Add Task Form */}
+                    <div className="rounded-xl p-6 mb-8 border bg-card/50 backdrop-blur-sm border-border shadow-sm">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+                            {/* Task Description */}
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="task-text"
+                                    className="text-sm font-medium"
+                                >
+                                    Task Description
+                                </Label>
+                                <Input
+                                    id="task-text"
+                                    type="text"
+                                    placeholder="What needs to be slayed? 💅"
+                                    className="h-12 text-base border-input"
+                                    value={text}
+                                    onChange={(e) => setText(e.target.value)}
+                                    onKeyPress={handleKeyPress}
+                                />
+                            </div>
+
+                            {/* Category */}
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="task-category"
+                                    className="text-sm font-medium"
+                                >
+                                    Category
+                                </Label>
+                                <Select
+                                    value={category}
+                                    onValueChange={setCategory}
+                                >
+                                    <SelectTrigger
+                                        id="task-category"
+                                        className="h-12 text-base border-input"
+                                    >
+                                        <SelectValue placeholder="Select category" />
+                                    </SelectTrigger>
+                                    <SelectContent className="bg-popover border-border">
+                                        {categories.map((cat) => (
+                                            <SelectItem
+                                                key={cat.value}
+                                                value={cat.value}
+                                                className="text-base"
+                                            >
+                                                {cat.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            </div>
                         </div>
 
-                        {/* Calendar + Time Picker */}
-                        <div className="flex gap-4 flex-1">
-                            <div className="flex flex-col gap-2 flex-1">
-                                <Label htmlFor="date-picker" className="px-1">
+                        {/* Date & Time */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="date-picker"
+                                    className="text-sm font-medium"
+                                >
                                     Date
                                 </Label>
                                 <Popover
@@ -263,7 +315,7 @@ export default function TasksPage() {
                                         <Button
                                             variant="outline"
                                             id="date-picker"
-                                            className="w-full justify-start text-left font-normal py-6 border-2 border-[oklch(0.7791_0.0156_251.1926)] hover:border-[oklch(0.4815_0.1178_263.3758)]"
+                                            className="w-full h-12 justify-start text-left font-normal border-input"
                                         >
                                             <CalendarIcon className="mr-2 h-4 w-4" />
                                             {dueDate ? (
@@ -289,8 +341,12 @@ export default function TasksPage() {
                                     </PopoverContent>
                                 </Popover>
                             </div>
-                            <div className="flex flex-col gap-2 flex-1">
-                                <Label htmlFor="time-picker" className="px-1">
+
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="time-picker"
+                                    className="text-sm font-medium"
+                                >
                                     Time
                                 </Label>
                                 <Input
@@ -298,124 +354,150 @@ export default function TasksPage() {
                                     id="time-picker"
                                     value={dueTime}
                                     onChange={(e) => setDueTime(e.target.value)}
-                                    className="py-6 text-lg border-2 border-[oklch(0.7791_0.0156_251.1926)] focus:border-[oklch(0.4815_0.1178_263.3758)] focus:ring-2 focus:ring-[oklch(0.4815_0.1178_263.3758)]/20"
+                                    className="h-12 text-base border-input"
                                 />
                             </div>
                         </div>
+
+                        <Button
+                            className="w-full h-12 text-base font-semibold bg-gradient-to-r from-primary to-chart-2 hover:from-chart-2 hover:to-primary text-primary-foreground transition-all duration-200"
+                            onClick={handleAddTask}
+                        >
+                            🎯 ADD TASK
+                        </Button>
                     </div>
 
-                    <Button
-                        className="w-full py-6 text-lg font-bold bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] hover:from-[oklch(0.6896_0.0714_234.0387)] hover:to-[oklch(0.4815_0.1178_263.3758)] text-white hover:shadow-2xl transform hover:scale-[1.02] transition-all duration-200 shadow-lg"
-                        onClick={handleAddTask}
-                    >
-                        🎯 ADD TASK
-                    </Button>
-                </div>
+                    {/* Task List */}
+                    <div className="space-y-3">
+                        {tasks.length === 0 ? (
+                            <div className="text-center py-12 rounded-xl bg-card/30 border border-border">
+                                <div className="text-4xl mb-3">👑</div>
+                                <p className="text-lg font-semibold text-foreground mb-2">
+                                    No tasks yet, queen!
+                                </p>
+                                <p className="text-muted-foreground">
+                                    Add your first task to get started
+                                </p>
+                            </div>
+                        ) : (
+                            tasks.map((task) => (
+                                <div
+                                    key={task.id}
+                                    className={`group flex items-center justify-between p-4 rounded-lg border transition-all duration-200 ${
+                                        task.done
+                                            ? "bg-muted/50 border-border opacity-60"
+                                            : "bg-card border-border hover:shadow-sm hover:border-primary/20"
+                                    } ${!task.done ? "animate-pulse" : ""}`}
+                                >
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex items-center gap-3 mb-2">
+                                            {task.done && (
+                                                <div className="text-green-500 text-lg flex-shrink-0">
+                                                    ✅
+                                                </div>
+                                            )}
+                                            <span
+                                                className={`text-base font-medium truncate ${
+                                                    task.done
+                                                        ? "text-muted-foreground line-through"
+                                                        : "text-foreground"
+                                                }`}
+                                            >
+                                                {task.text}
+                                            </span>
+                                        </div>
 
-                {/* Task List */}
-                <div className="space-y-4">
-                    {tasks.length === 0 ? (
-                        <div className="text-center py-16 rounded-2xl bg-white/50 backdrop-blur-sm border border-[oklch(0.7791_0.0156_251.1926)]">
-                            <div className="text-6xl mb-4">👑</div>
-                            <p className="text-xl font-semibold text-[oklch(0.2558_0.0433_268.0662)] mb-2">
-                                No tasks yet, queen!
-                            </p>
-                            <p className="text-[oklch(0.2558_0.0433_268.0662)]/70">
-                                Add your first task to get started
-                            </p>
-                        </div>
-                    ) : (
-                        tasks.map((task) => (
-                            <div
-                                key={task.id}
-                                className={`group flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-2xl backdrop-blur-sm border-2 transition-all duration-300 ${
-                                    task.done
-                                        ? "bg-[oklch(0.9202_0.0080_106.5563)] border-[oklch(0.7791_0.0156_251.1926)] opacity-70"
-                                        : "bg-white border-[oklch(0.7791_0.0156_251.1926)] shadow-md hover:shadow-lg hover:scale-[1.01]"
-                                } ${!task.done ? "animate-pulse" : ""}`}
-                            >
-                                <div className="flex-1 mb-4 sm:mb-0">
-                                    <div className="flex items-center gap-3">
-                                        {task.done && (
-                                            <div className="text-green-500 text-xl">
-                                                ✅
-                                            </div>
-                                        )}
-                                        <span
-                                            className={`text-lg font-medium ${
-                                                task.done
-                                                    ? "text-[oklch(0.4815_0.1178_263.3758)] line-through"
-                                                    : "text-[oklch(0.2558_0.0433_268.0662)]"
-                                            }`}
-                                        >
-                                            {task.text}
-                                        </span>
-                                    </div>
-                                    <div
-                                        className={`text-sm mt-2 flex items-center gap-2 ${
-                                            task.done
-                                                ? "text-[oklch(0.4815_0.1178_263.3758)]/70"
-                                                : "text-[oklch(0.4815_0.1178_263.3758)]"
-                                        }`}
-                                    >
-                                        <span>
-                                            ⏰ {formatDateTime(task.dueTime)}
-                                        </span>
-                                        {new Date(task.dueTime) < new Date() &&
-                                            !task.done && (
-                                                <span className="px-2 py-1 bg-[oklch(0.5280_0.1200_357.1130)] text-white text-xs rounded-full font-bold">
-                                                    OVERDUE!
+                                        <div className="flex items-center gap-3 flex-wrap">
+                                            {task.category && (
+                                                <span className="inline-flex items-center px-2 py-1 text-xs rounded-full bg-primary/10 text-primary font-medium">
+                                                    {task.category}
                                                 </span>
                                             )}
+
+                                            <span className="text-sm text-muted-foreground">
+                                                ⏰{" "}
+                                                {formatDateTime(task.dueTime)}
+                                            </span>
+
+                                            <span className="text-xs text-muted-foreground">
+                                                🕒{" "}
+                                                {getTimeRemaining(task.dueTime)}
+                                            </span>
+
+                                            {new Date(task.dueTime) <
+                                                new Date() &&
+                                                !task.done && (
+                                                    <span className="px-2 py-1 bg-destructive text-destructive-foreground text-xs rounded-full font-bold">
+                                                        OVERDUE!
+                                                    </span>
+                                                )}
+                                        </div>
                                     </div>
+
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="ml-4 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                        onClick={() => handleRemove(task.id)}
+                                    >
+                                        Remove
+                                    </Button>
                                 </div>
-                                <Button
-                                    variant="destructive"
-                                    size="sm"
-                                    className="px-6 py-2 font-medium hover:scale-105 transition-transform duration-200"
-                                    onClick={() => handleRemove(task.id)}
-                                >
-                                    Remove
-                                </Button>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Stats */}
+                    {tasks.length > 0 && (
+                        <div className="mt-8 text-center">
+                            <div className="inline-flex items-center gap-2 bg-card/30 rounded-lg px-4 py-2 border border-border">
+                                <span className="text-sm text-muted-foreground">
+                                    Slaying it!
+                                </span>
+                                <span className="text-sm font-semibold text-primary">
+                                    {completedTasks} of {totalTasks} tasks
+                                    completed 💪
+                                </span>
                             </div>
-                        ))
+                        </div>
                     )}
                 </div>
-
-                {/* Dialog */}
-                <Dialog open={showDialog} onOpenChange={setShowDialog}>
-                    <DialogContent className="bg-white border-[oklch(0.7791_0.0156_251.1926)] max-w-md">
-                        <DialogHeader className="text-center">
-                            <div className="text-4xl mb-2">⚡</div>
-                            <DialogTitle className="text-[oklch(0.2558_0.0433_268.0662)] text-xl">
-                                SOLVE TO STOP THE ROAST
-                            </DialogTitle>
-                            <DialogDescription className="text-[oklch(0.4815_0.1178_263.3758)] text-2xl font-bold mt-4">
-                                What is {a} + {b}?
-                            </DialogDescription>
-                        </DialogHeader>
-                        <div className="space-y-4">
-                            <Input
-                                type="number"
-                                placeholder="Your answer..."
-                                value={answer}
-                                onChange={(e) => setAnswer(e.target.value)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter") checkAnswer();
-                                }}
-                            />
-                            <DialogFooter>
-                                <Button
-                                    className="w-full py-3"
-                                    onClick={checkAnswer}
-                                >
-                                    SUBMIT
-                                </Button>
-                            </DialogFooter>
-                        </div>
-                    </DialogContent>
-                </Dialog>
             </div>
+
+            {/* Dialog */}
+            <Dialog open={showDialog} onOpenChange={setShowDialog}>
+                <DialogContent className="bg-card border-border max-w-md">
+                    <DialogHeader className="text-center">
+                        <div className="text-3xl mb-2">⚡</div>
+                        <DialogTitle className="text-foreground text-lg">
+                            SOLVE TO STOP THE ROAST
+                        </DialogTitle>
+                        <DialogDescription className="text-chart-2 text-xl font-bold mt-3">
+                            What is {a} + {b}?
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                        <Input
+                            type="number"
+                            placeholder="Your answer..."
+                            value={answer}
+                            onChange={(e) => setAnswer(e.target.value)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter") checkAnswer();
+                            }}
+                            className="text-center text-base h-12"
+                        />
+                        <DialogFooter>
+                            <Button
+                                className="w-full h-12 text-base font-semibold bg-gradient-to-r from-primary to-chart-2 text-primary-foreground"
+                                onClick={checkAnswer}
+                            >
+                                SUBMIT ANSWER
+                            </Button>
+                        </DialogFooter>
+                    </div>
+                </DialogContent>
+            </Dialog>
         </div>
     );
 }

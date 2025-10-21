@@ -3,4 +3,5 @@ export type Task = {
     text: string;
     dueTime: string;
     done: boolean;
+    category: string;
 };

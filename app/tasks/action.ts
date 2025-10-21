@@ -1,11 +1,5 @@
+import { Task } from "@/lib/type";
 import { toast } from "sonner";
-
-export type Task = {
-    id: number;
-    text: string;
-    dueTime: string;
-    done: boolean;
-};
 
 const roasts = [
     "WAKE UP QUEEN 💅",
@@ -24,11 +18,14 @@ const youtubeLinks = [
     "https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1&loop=1&playlist=jNQXAC9IVRw",
 ];
 
-// ✅ Properly typed interface for addTask
+//
+// ✅ ADD TASK
+//
 interface AddTaskParams {
     text: string;
     dueDate?: Date;
     dueTime: string;
+    category: string;
     tasks: Task[];
     setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
     handleTriggerRoast: (id: number) => void;
@@ -38,13 +35,14 @@ export const addTask = ({
     text,
     dueDate,
     dueTime,
+    category,
     tasks,
     setTasks,
     handleTriggerRoast,
 }: AddTaskParams) => {
     if (!text.trim() || !dueDate) return;
 
-    // 🕒 Combine date & time properly in local time
+    // 🕒 Combine date & time
     const [hours, minutes] = dueTime.split(":").map(Number);
     const dueDateTime = new Date(dueDate);
     dueDateTime.setHours(hours, minutes, 0, 0);
@@ -54,6 +52,7 @@ export const addTask = ({
         text,
         dueTime: dueDateTime.toISOString(),
         done: false,
+        category, // ✅ added
     };
 
     setTasks([...tasks, newTask]);
@@ -66,12 +65,14 @@ export const addTask = ({
     }
 
     toast.success("Task added ✨", {
-        description: "Slay queen, you got this!",
+        description: `Category: ${category || "No category"} 💅`,
         duration: 2000,
     });
 };
 
-// ✅ Cleaner removeTask
+//
+// ✅ REMOVE TASK
+//
 interface RemoveTaskParams {
     id: number;
     tasks: Task[];
@@ -86,7 +87,9 @@ export const removeTask = ({ id, tasks, setTasks }: RemoveTaskParams) => {
     });
 };
 
-// ✅ Fixed triggerRoast (no unused vars, no 'any')
+//
+// ✅ TRIGGER ROAST (when deadline passed)
+//
 interface TriggerRoastParams {
     taskId: number;
     setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
@@ -119,7 +122,7 @@ export const triggerRoast = ({ taskId, setTasks }: TriggerRoastParams) => {
         window.speechSynthesis.speak(msg);
     }
 
-    // ✅ Use type-safe window extension instead of any
+    // ✅ safer window reference
     (window as unknown as { _iframeRef?: HTMLIFrameElement })._iframeRef =
         iframe;
 };

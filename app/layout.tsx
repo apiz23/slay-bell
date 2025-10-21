@@ -2,20 +2,18 @@ import type { Metadata } from "next";
 import { Poppins, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { ThemeProvider } from "@/components/theme-provider";
+import MinimalNavbar from "@/components/navbar";
 
-// Poppins for main sans
 const poppins = Poppins({
     variable: "--font-poppins",
     subsets: ["latin"],
-    weight: ["400", "600", "700"],
-    display: "swap",
+    weight: ["600", "700"],
 });
 
-// JetBrains Mono for monospace
 const jetbrainsMono = JetBrains_Mono({
     variable: "--font-jetbrains-mono",
     subsets: ["latin"],
-    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -33,9 +31,16 @@ export default function RootLayout({
         <html lang="en">
             <body
                 className={`${poppins.className} ${jetbrainsMono.className} antialiased`}
-                style={{ fontFamily: "var(--font-poppins), Arial, sans-serif" }}
             >
-                {children}
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <MinimalNavbar />
+                    {children}
+                </ThemeProvider>
                 <Toaster />
             </body>
         </html>

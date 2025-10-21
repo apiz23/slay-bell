@@ -37,11 +37,11 @@ export default function HomePage() {
     if (!mounted) return null;
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-[oklch(0.9755_0.0045_258.3245)] via-[oklch(0.9341_0.0132_251.5628)] to-[oklch(0.8567_0.1164_81.0092)]">
+        <div className="min-h-screen bg-background">
             {/* Animated Background */}
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute -top-40 -right-40 w-80 h-80 bg-[oklch(0.4815_0.1178_263.3758)]/20 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[oklch(0.6896_0.0714_234.0387)]/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+                <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+                <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-chart-2/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
             </div>
 
             {/* Navigation */}
@@ -49,13 +49,13 @@ export default function HomePage() {
                 <div className="max-w-7xl mx-auto flex justify-between items-center">
                     <div className="flex items-center space-x-2">
                         <div className="text-2xl">🔔</div>
-                        <span className="text-xl font-bold bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] bg-clip-text text-transparent">
+                        <span className="text-xl font-bold bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">
                             SlayBell
                         </span>
                     </div>
                     <Link
                         href="/tasks"
-                        className="px-6 py-2 rounded-full bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] text-white font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                        className="px-6 py-2 rounded-full bg-gradient-to-r from-primary to-chart-2 text-primary-foreground font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 shadow-sm"
                     >
                         Get Started
                     </Link>
@@ -65,23 +65,23 @@ export default function HomePage() {
             {/* Hero Section */}
             <div className="relative z-10 px-6 pt-20 pb-32">
                 <div className="max-w-7xl mx-auto text-center">
-                    <div className="inline-flex items-center space-x-2 mb-6 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20">
-                        <span className="text-sm">
+                    <div className="inline-flex items-center space-x-2 mb-6 px-4 py-2 rounded-full bg-card/50 backdrop-blur-sm border border-border">
+                        <span className="text-sm text-muted-foreground">
                             💅 Your productivity needs this energy
                         </span>
                     </div>
 
                     <h1 className="text-6xl md:text-8xl font-black mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] via-[oklch(0.6896_0.0714_234.0387)] to-[oklch(0.8567_0.1164_81.0092)] bg-clip-text text-transparent">
+                        <span className="bg-gradient-to-r from-primary via-chart-2 to-chart-1 bg-clip-text text-transparent">
                             GET ROASTED
                         </span>
                         <br />
-                        <span className="text-[oklch(0.2558_0.0433_268.0662)]">
+                        <span className="text-foreground">
                             INTO PRODUCTIVITY
                         </span>
                     </h1>
 
-                    <p className="text-xl md:text-2xl text-[oklch(0.2558_0.0433_268.0662)]/80 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
                         Tired of boring productivity apps? SlayBell serves
                         savage roasts and hilarious consequences to keep you
                         accountable. Your tasks won&apos;t know what hit them.
@@ -90,11 +90,11 @@ export default function HomePage() {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
                         <Link
                             href="/tasks"
-                            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] text-white font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 shadow-lg"
+                            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-chart-2 text-primary-foreground font-bold text-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 shadow-md"
                         >
                             🎯 Start Slaying Tasks
                         </Link>
-                        <button className="px-8 py-4 rounded-2xl border-2 border-[oklch(0.4815_0.1178_263.3758)] text-[oklch(0.4815_0.1178_263.3758)] font-bold text-lg hover:bg-[oklch(0.4815_0.1178_263.3758)] hover:text-white transition-all duration-300">
+                        <button className="px-8 py-4 rounded-2xl border-2 border-primary text-primary font-bold text-lg hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm">
                             Watch Demo
                         </button>
                     </div>
@@ -102,34 +102,34 @@ export default function HomePage() {
                     {/* Stats */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-[oklch(0.4815_0.1178_263.3758)]">
+                            <div className="text-3xl font-bold text-primary">
                                 99%
                             </div>
-                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                            <div className="text-sm text-muted-foreground">
                                 More Savage
                             </div>
                         </div>
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-[oklch(0.6896_0.0714_234.0387)]">
+                            <div className="text-3xl font-bold text-chart-2">
                                 420%
                             </div>
-                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                            <div className="text-sm text-muted-foreground">
                                 Extra Slay
                             </div>
                         </div>
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-[oklch(0.8567_0.1164_81.0092)]">
+                            <div className="text-3xl font-bold text-chart-1">
                                 69
                             </div>
-                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                            <div className="text-sm text-muted-foreground">
                                 Roast Types
                             </div>
                         </div>
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-[oklch(0.5280_0.1200_357.1130)]">
+                            <div className="text-3xl font-bold text-destructive">
                                 24/7
                             </div>
-                            <div className="text-sm text-[oklch(0.2558_0.0433_268.0662)]/70">
+                            <div className="text-sm text-muted-foreground">
                                 Judgment
                             </div>
                         </div>
@@ -140,7 +140,7 @@ export default function HomePage() {
             {/* Features Section */}
             <div className="relative z-10 px-6 pb-32">
                 <div className="max-w-7xl mx-auto">
-                    <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-[oklch(0.2558_0.0433_268.0662)]">
+                    <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-foreground">
                         Why SlayBell Hits Different
                     </h2>
 
@@ -148,15 +148,15 @@ export default function HomePage() {
                         {features.map((feature, index) => (
                             <div
                                 key={index}
-                                className="group p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 cursor-pointer"
+                                className="group p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-border hover:bg-card/80 transition-all duration-300 hover:scale-105 cursor-pointer shadow-sm hover:shadow-md"
                             >
                                 <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
                                     {feature.icon}
                                 </div>
-                                <h3 className="text-xl font-bold mb-2 text-[oklch(0.2558_0.0433_268.0662)]">
+                                <h3 className="text-xl font-bold mb-2 text-foreground">
                                     {feature.title}
                                 </h3>
-                                <p className="text-[oklch(0.2558_0.0433_268.0662)]/70">
+                                <p className="text-muted-foreground">
                                     {feature.description}
                                 </p>
                             </div>
@@ -168,17 +168,17 @@ export default function HomePage() {
             {/* CTA Section */}
             <div className="relative z-10 px-6 pb-20">
                 <div className="max-w-4xl mx-auto text-center">
-                    <div className="bg-gradient-to-r from-[oklch(0.4815_0.1178_263.3758)] to-[oklch(0.6896_0.0714_234.0387)] rounded-3xl p-12 shadow-2xl">
-                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                    <div className="bg-gradient-to-r from-primary to-chart-2 rounded-3xl p-12 shadow-xl">
+                        <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
                             Ready to Get Roasted?
                         </h2>
-                        <p className="text-white/80 mb-8 text-lg">
+                        <p className="text-primary-foreground/80 mb-8 text-lg">
                             Join thousands of queens slaying their task list
                             with attitude
                         </p>
                         <Link
                             href="/tasks"
-                            className="inline-block px-8 py-4 bg-white text-[oklch(0.4815_0.1178_263.3758)] font-bold rounded-xl hover:scale-105 transform transition-all duration-300 shadow-lg"
+                            className="inline-block px-8 py-4 bg-background text-primary font-bold rounded-xl hover:scale-105 transform transition-all duration-300 shadow-md hover:shadow-lg"
                         >
                             💅 Start Slaying Now
                         </Link>
